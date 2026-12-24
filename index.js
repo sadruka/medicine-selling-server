@@ -58,6 +58,21 @@ const client = new MongoClient(uri, {
 });
 
 
+const corsOptions = {
+  origin: [
+    "http://localhost:5173",
+    "https://endearing-fenglisu-dad95b.netlify.app",
+  ],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
+
+app.use(express.json());
+
+
 // ==================== JWT MIDDLEWARE ====================
 
 const verifyToken = (req, res, next) => {
